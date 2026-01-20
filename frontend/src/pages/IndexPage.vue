@@ -65,6 +65,7 @@
   </q-page>
 </template>
 
+
 <script setup>
 import { ref, onMounted } from 'vue';
 import axios from 'axios';
@@ -82,7 +83,7 @@ const loading = ref(true);
 const fetchData = async () => {
   loading.value = true;
   try {
-    const response = await axios.get(process.env.API_URL + '/api/demo');
+    const response = await axios.get(import.meta.env.VITE_API_URL + '/api/demo');
     apiData.value = response.data;
   } catch (error) {
     console.error('API Error:', error);
